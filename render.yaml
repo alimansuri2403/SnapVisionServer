@@ -1,0 +1,15 @@
+# Render.com Deployment Config — Python FastAPI
+# API Keys Render Dashboard mein add karo, yahan mat likho!
+services:
+  - type: web
+    name: snapvision-ai-server
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: HF_TOKEN
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: MAX_IMAGES_PER_USER_PER_DAY
+        value: "20"
