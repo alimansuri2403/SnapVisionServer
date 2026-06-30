@@ -217,7 +217,7 @@ def usage(device_id: str):
 # ── Run ────────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     import uvicorn
-    port = int(os.getenv("PORT", 3000))
+    port = int(os.getenv("PORT", 7860))  # HuggingFace Spaces uses 7860
     print(f"\n🚀 SnapVision AI Server (Python) starting on port {port}")
     print(f"🔑 HF Token:    {'✅ Set' if HF_TOKEN    else '❌ Missing!'}")
     print(f"🔑 Google Key:  {'✅ Set' if GOOGLE_API_KEY else '❌ Missing!'}")
